@@ -16,6 +16,7 @@ For standard documentation, see the [User's guide](UserGuide)
     * [4. Results with a collect server](#4-results-with-a-collect-server)
     * [5. Security with a collect server](#5-security-with-a-collect-server)
     * [6. If reverse proxy](#6-if-reverse-proxy)
+    * [7. Notify the centralised server](#7-notify-the-centralised-server)
   * [Business facades (without EJB3 and without Spring and without Guice)](#business-facades-without-ejb3-and-without-spring-and-without-guice)
   * [Enable Hotspots detection](#enable-hotspots-detection)
   * [JPA monitoring](#jpa-monitoring)
@@ -273,15 +274,15 @@ When the application server start up, it'll automatically notify the centralised
 <!-- Notify Javamelody centralized server -->
 	<context-param>
 	    <param-name>centralized-server-host</param-name>
-	    <param-value>localhost</param-value>
+	    <param-value>${host address}</param-value>
 	</context-param>
 	<context-param>
 	    <param-name>centralized-server-port</param-name>
-	    <param-value>8280</param-value>
+	    <param-value>${port num}</param-value>
 	</context-param>
 	<context-param>
 	    <param-name>centralized-server-context-path</param-name>
-	    <param-value>/javamelody-1.59.0</param-value>
+	    <param-value>/${context path}</param-value>
 	</context-param>
 	<!-- app host optional -->
 	<!-- <context-param>
@@ -290,15 +291,15 @@ When the application server start up, it'll automatically notify the centralised
 	</context-param> -->
 	<context-param>
 	    <param-name>app-port</param-name>
-	    <param-value>8080</param-value>
+	    <param-value>${port num}</param-value>
 	</context-param>
 	<context-param>
 	    <param-name>app-context-path</param-name>
-	    <param-value>/cms-cm-su</param-value>
+	    <param-value>/${context path}</param-value>
 	</context-param>
 	<context-param>
 	    <param-name>app-name</param-name>
-	    <param-value>local-test-cms-cm-su</param-value>
+	    <param-value>${app name for show}</param-value>
 	</context-param>
 	<!-- Use instance's public ip instead of internal ip -->
 	<!-- <context-param>
