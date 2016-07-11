@@ -294,10 +294,6 @@ When the application server start up, it'll automatically notify the centralised
 	    <param-value>${port num}</param-value>
 	</context-param>
 	<context-param>
-	    <param-name>app-context-path</param-name>
-	    <param-value>/${context path}</param-value>
-	</context-param>
-	<context-param>
 	    <param-name>app-name</param-name>
 	    <param-value>${app name for show}</param-value>
 	</context-param>
