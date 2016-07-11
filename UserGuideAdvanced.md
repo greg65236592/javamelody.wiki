@@ -265,6 +265,52 @@ The reports use a Cookie, for example to know the currently displayed applicatio
 
 To fix the cookie path, you may use [mod\_proxy's top ProxyPassReverseCookiePath directive](http://httpd.apache.org/docs/2.4/mod/mod_proxy.html#proxypassreversecookiepath)
 
+### 7. Notify the centralised server ###
+
+Put the following configuration in the web.xml.
+When the application server start up, it'll automatically notify the centralised server to collect its data. 
+```
+<!-- Notify Javamelody centralized server -->
+	<context-param>
+	    <param-name>centralized-server-host</param-name>
+	    <param-value>localhost</param-value>
+	</context-param>
+	<context-param>
+	    <param-name>centralized-server-port</param-name>
+	    <param-value>8280</param-value>
+	</context-param>
+	<context-param>
+	    <param-name>centralized-server-context-path</param-name>
+	    <param-value>/javamelody-1.59.0</param-value>
+	</context-param>
+	<!-- app host optional -->
+	<!-- <context-param>
+	    <param-name>app-host</param-name>
+	    <param-value>app-address</param-value>
+	</context-param> -->
+	<context-param>
+	    <param-name>app-port</param-name>
+	    <param-value>8080</param-value>
+	</context-param>
+	<context-param>
+	    <param-name>app-context-path</param-name>
+	    <param-value>/cms-cm-su</param-value>
+	</context-param>
+	<context-param>
+	    <param-name>app-name</param-name>
+	    <param-value>local-test-cms-cm-su</param-value>
+	</context-param>
+	<!-- Use instance's public ip instead of internal ip -->
+	<!-- <context-param>
+	    <param-name>use-public-ip</param-name>
+	    <param-value>true</param-value>
+	</context-param> -->
+	<listener>
+		<listener-class>net.bull.javamelody.centralizedserver.CentralizedServerNotificationListener</listener-class>
+	</listener>
+	<!-- Notify Javamelody centralized server end -->
+```
+
 ## Business facades (without EJB3 and without Spring and without Guice) ##
 
 If the application to monitor contains some business façades with Java interfaces, a counter can be created for statistics of execution of methods on these façades even if these interfaces are neither EJB3 nor Spring nor Guice.
